@@ -1,0 +1,84 @@
+---
+import Brand from "./Brand.astro";
+import Button from "../ui/Button.astro";
+import { navigation } from "../../lib/site";
+const current = Astro.url.pathname;
+---
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header dark">
+  <div class="frame header-inner">
+    <Brand />
+    <nav class="main-nav" aria-label="Navigation principale">
+      {
+        navigation.map(({ href, label }) => (
+          <a
+            href={href}
+            aria-current={
+              current.startsWith(href)
+                ? current === href
+                  ? "page"
+                  : "location"
+                : undefined
+            }
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+    <Button href="/contact/"
+      ><span class="desktop-contact">Démarrer un projet</span><span
+        class="compact-contact">Contact</span
+      ></Button
+    >
+    <details class="mobile-menu">
+      <summary aria-label="Menu de navigation">
+        <svg
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"><path d="M3 8h18M3 16h18"></path></svg
+        >
+      </summary>
+      <nav aria-label="Navigation mobile">
+        {
+          navigation.map(({ href, label }) => (
+            <a href={href} aria-current={current === href ? "page" : undefined}>
+              {label}
+            </a>
+          ))
+        }
+        <a
+          href="/contact/"
+          aria-current={current === "/contact/" ? "page" : undefined}>Contact</a
+        >
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".mobile-menu");
+  const summary = menu?.querySelector("summary");
+  if (menu && summary) {
+    const close = () => {
+      menu.open = false;
+    };
+    menu.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("a")) close();
+    });
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target as Node)) close();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        close();
+        summary.focus();
+      }
+    });
+    window.matchMedia("(min-width: 64rem)").addEventListener("change", close);
+  }
+</script>

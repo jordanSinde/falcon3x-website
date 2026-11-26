@@ -1,0 +1,158 @@
+[
+  {
+    "id": "retail",
+    "title": "Falcon3X Retail",
+    "seoTitle": "Logiciel de gestion commerciale et de stock",
+    "short": "Achats, ventes et stocks pour le commerce et la distribution.",
+    "description": "Falcon3X Retail couvre les enjeux de gestion commerciale, d’achats, de ventes et de stocks des détaillants, grossistes et distributeurs.",
+    "order": 1,
+    "sections": [
+      {
+        "title": "Pour quelles entreprises ?",
+        "text": "Pour les grossistes, détaillants et distributeurs qui doivent rapprocher les flux d’achat, de vente et de stockage."
+      },
+      {
+        "title": "L’enjeu métier",
+        "text": "Lorsque ces flux sont suivis dans plusieurs outils, il devient difficile d’expliquer les écarts de stock et de connaître les besoins d’approvisionnement."
+      },
+      {
+        "title": "Périmètre fonctionnel présenté",
+        "text": "Ces domaines de gestion servent de base à l’échange avec vos équipes.",
+        "items": [
+          "Achats et approvisionnement",
+          "Ventes et activité commerciale",
+          "Suivi des stocks"
+        ]
+      },
+      {
+        "title": "Bénéfices opérationnels",
+        "text": "Rapprocher les flux aide à préparer les achats et à coordonner les décisions entre le commerce et les équipes de stock."
+      },
+      {
+        "title": "Présentation et déploiement",
+        "text": "La présentation permet de confronter les besoins de votre organisation au périmètre de la solution. Les modalités d’installation, de reprise des données et d’accompagnement sont précisées lors de l’échange."
+      }
+    ],
+    "sector": "Commerce & distribution",
+    "image": "retail",
+    "need": "retail",
+    "alt": "Allée et rayonnages d’un entrepôt de distribution",
+    "related": ["/secteurs/commerce-distribution/"]
+  },
+  {
+    "id": "horeca",
+    "title": "Falcon3X Horeca",
+    "seoTitle": "Logiciel pour hôtels, restaurants et bars",
+    "short": "Coordination des activités d’hébergement, de restauration et de bar.",
+    "description": "Découvrez Falcon3X Horeca, la solution sectorielle pour les établissements d’hébergement, les restaurants et les bars.",
+    "order": 2,
+    "sections": [
+      {
+        "title": "Pour quelles entreprises ?",
+        "text": "Pour les hôtels, restaurants, bars et établissements qui associent plusieurs de ces activités."
+      },
+      {
+        "title": "L’enjeu métier",
+        "text": "Le travail implique des passages de relais fréquents entre l’accueil, le service, la cuisine et le comptoir. Chaque équipe doit pouvoir suivre son activité et transmettre les informations utiles."
+      },
+      {
+        "title": "Périmètre fonctionnel présenté",
+        "text": "Ces domaines de gestion servent de base à l’échange avec vos équipes.",
+        "items": [
+          "Gestion de l’activité d’hébergement",
+          "Gestion de l’activité de restauration",
+          "Gestion de l’activité de bar"
+        ]
+      },
+      {
+        "title": "Bénéfices opérationnels",
+        "text": "Une lecture commune des opérations aide à coordonner les équipes et à suivre l’activité par service."
+      },
+      {
+        "title": "Présentation et déploiement",
+        "text": "La présentation permet de confronter les besoins de votre organisation au périmètre de la solution. Les modalités d’installation, de reprise des données et d’accompagnement sont précisées lors de l’échange."
+      }
+    ],
+    "sector": "Hôtellerie & restauration",
+    "image": "horeca",
+    "need": "horeca",
+    "alt": "Salle de restaurant, éclairée par des suspensions",
+    "related": ["/secteurs/hotellerie-restauration/"]
+  },
+  {
+    "id": "flotte",
+    "title": "Falcon3X Flotte",
+    "seoTitle": "Logiciel de gestion de flotte automobile",
+    "short": "Suivi du parc automobile et de la maintenance.",
+    "description": "Falcon3X Flotte s’adresse aux entreprises qui gèrent un parc automobile et souhaitent structurer le suivi de sa maintenance.",
+    "order": 3,
+    "sections": [
+      {
+        "title": "Pour quelles entreprises ?",
+        "text": "Pour les entreprises de transport, de logistique et les organisations qui exploitent une flotte de véhicules."
+      },
+      {
+        "title": "L’enjeu métier",
+        "text": "La dispersion des informations sur les véhicules et les interventions complique la planification de la maintenance et la visibilité sur le parc."
+      },
+      {
+        "title": "Périmètre fonctionnel présenté",
+        "text": "Ces domaines de gestion servent de base à l’échange avec vos équipes.",
+        "items": ["Gestion du parc automobile", "Suivi de la maintenance"]
+      },
+      {
+        "title": "Bénéfices opérationnels",
+        "text": "Un suivi structuré permet de préparer les interventions et de retrouver plus facilement l’historique nécessaire aux décisions d’exploitation."
+      },
+      {
+        "title": "Présentation et déploiement",
+        "text": "La présentation permet de confronter les besoins de votre organisation au périmètre de la solution. Les modalités d’installation, de reprise des données et d’accompagnement sont précisées lors de l’échange."
+      }
+    ],
+    "sector": "Transport & logistique",
+    "image": "flotte",
+    "need": "flotte",
+    "alt": "Véhicules utilitaires alignés dans un parc",
+    "related": ["/secteurs/transport-logistique/"]
+  },
+  {
+    "id": "risk-management",
+    "title": "Falcon3X Risk Management",
+    "seoTitle": "Logiciel de gestion des risques opérationnels",
+    "short": "Cartographie des risques, audits et suivi des actions.",
+    "description": "Falcon3X Risk Management accompagne la cartographie des risques opérationnels, le suivi des audits et la maîtrise des actions de remédiation.",
+    "order": 4,
+    "sections": [
+      {
+        "title": "Pour quelles entreprises ?",
+        "text": "Pour les responsables des risques et les équipes opérationnelles qui coordonnent des contrôles sur plusieurs activités ou sites."
+      },
+      {
+        "title": "L’enjeu métier",
+        "text": "Un risque identifié doit rester lié à ses contrôles, à ses constats et aux actions qui en découlent. Cette continuité est difficile quand le suivi repose sur des fichiers indépendants."
+      },
+      {
+        "title": "Périmètre fonctionnel présenté",
+        "text": "Ces domaines de gestion servent de base à l’échange avec vos équipes.",
+        "items": [
+          "Cartographie des risques",
+          "Suivi des audits",
+          "Plans de remédiation"
+        ]
+      },
+      {
+        "title": "Bénéfices opérationnels",
+        "text": "Le rapprochement des constats et des actions donne aux responsables une lecture des priorités et du travail restant."
+      },
+      {
+        "title": "Présentation et déploiement",
+        "text": "La présentation permet de confronter les besoins de votre organisation au périmètre de la solution. Les modalités d’installation, de reprise des données et d’accompagnement sont précisées lors de l’échange."
+      }
+    ],
+    "sector": "Risques opérationnels",
+    "image": "risk-management",
+    "need": "risk-management",
+    "alt": "Plans techniques et instrument de mesure sur un bureau",
+    "related": ["/secteurs/services-entreprises/"]
+  }
+]

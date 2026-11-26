@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import PageIntro from "../components/ui/PageIntro.astro";
+import Cta from "../components/ui/Cta.astro";
+import { about } from "../lib/editorial";
+const crumbs = [{ title: "À propos", href: "/a-propos/" }];
+const description =
+  "Falcon3X est une agence d’ingénierie logicielle B2B et un éditeur de plateformes d’entreprise qui s’adresse d’abord au marché camerounais.";
+---
+
+<Base title="À propos de l’agence" {description} {crumbs}>
+  <PageIntro title="L’agence Falcon3X." intro={description} {crumbs} />
+  <div class="section frame editorial-list">
+    {
+      about.map(({ title, text }) => (
+        <section class="editorial-row">
+          <>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </>
+        </section>
+      ))
+    }
+  </div>
+  <Cta />
+</Base>

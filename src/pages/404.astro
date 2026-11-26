@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/ui/Button.astro";
+---
+
+<Base
+  title="Page introuvable"
+  description="Cette page Falcon3X est introuvable. Retrouvez les expertises, les solutions et le formulaire de contact."
+  noindex
+  canonical={false}
+>
+  <section class="section dark error-page">
+    <div class="frame">
+      <p class="eyebrow">Erreur 404</p>
+      <h1>Page introuvable.</h1>
+      <p>
+        L’adresse demandée est introuvable. Retrouvez les contenus Falcon3X
+        depuis l’accueil.
+      </p>
+      <Button href="/">Retour à l’accueil</Button>
+    </div>
+  </section>
+</Base>

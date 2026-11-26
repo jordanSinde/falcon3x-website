@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import PageIntro from "../components/ui/PageIntro.astro";
+import Contact from "../components/sections/Contact.astro";
+const crumbs = [{ title: "Contact", href: "/contact/" }];
+const description =
+  "Contactez Falcon3X pour discuter d’un développement logiciel, d’une intégration de systèmes ou d’une solution sectorielle.";
+---
+
+<Base title="Contact et demandes de présentation" {description} {crumbs}>
+  <PageIntro title="Parlons de votre projet." intro={description} {crumbs} />
+  <Contact page />
+</Base>

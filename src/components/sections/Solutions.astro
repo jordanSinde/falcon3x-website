@@ -1,0 +1,23 @@
+---
+import { published } from "../../lib/content";
+import { entryPath } from "../../lib/site";
+import Heading from "../ui/Heading.astro";
+import SolutionCard from "../ui/SolutionCard.astro";
+const items = await published("solutions");
+---
+
+<section class="section solutions" id="solutions" data-reveal-group>
+  <div class="frame">
+    <Heading
+      title="Une plateforme pour votre métier."
+      intro="En complément du développement sur mesure, Falcon3X édite quatre solutions conçues autour de besoins sectoriels."
+    />
+    <div class="solution-grid">
+      {
+        items.map(({ id, data }) => (
+          <SolutionCard {...data} href={entryPath("solutions", id)} />
+        ))
+      }
+    </div>
+  </div>
+</section>

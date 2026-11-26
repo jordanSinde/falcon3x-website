@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import PageIntro from "../components/ui/PageIntro.astro";
+import Method from "../components/sections/Method.astro";
+import Cta from "../components/ui/Cta.astro";
+const crumbs = [{ title: "Méthode", href: "/methode/" }];
+const description =
+  "Découvrez les quatre étapes de la méthode Falcon3X, du cadrage métier à la mise en production et à l’accompagnement des équipes.";
+---
+
+<Base title="Méthode de développement et d’intégration" {description} {crumbs}>
+  <PageIntro title="Du besoin au logiciel." intro={description} {crumbs} />
+  <Method isPage />
+  <Cta />
+</Base>

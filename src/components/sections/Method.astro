@@ -1,0 +1,116 @@
+---
+import Heading from "../ui/Heading.astro";
+import { method } from "../../lib/editorial";
+const { isPage = false } = Astro.props as { isPage?: boolean };
+---
+
+<section class="section method dark" id="methode" data-reveal-group>
+  <div class="frame">
+    {
+      !isPage && (
+        <Heading
+          title="Du cadrage à la mise en service."
+          intro="Quatre étapes pour transformer un besoin métier en un logiciel que vos équipes peuvent utiliser et faire évoluer."
+        />
+      )
+    }
+    <div class="method-stage" data-method data-reveal>
+      <div class="method-tabs" hidden aria-label="Étapes de la méthode">
+        {
+          method.map(({ label }, i) => (
+            <button
+              type="button"
+              id={`method-tab-${i}`}
+              aria-controls={`method-step-${i}`}
+            >
+              <span class="step-number">{i + 1}</span>
+              {label}
+            </button>
+          ))
+        }
+      </div>
+      {
+        method.map(({ title, text, result }, i) => (
+          <div class="method-step" id={`method-step-${i}`}>
+            <div class="method-diagram" aria-hidden="true">
+              <svg
+                width="210"
+                height="150"
+                viewBox="0 0 210 150"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+              >
+                <path
+                  d="M105 15l79 34-79 34-79-34z M26 68l79 34 79-34 M26 87l79 34 79-34 M26 106l79 34 79-34"
+                  opacity=".36"
+                />
+                <path
+                  d={
+                    [
+                      "M105 15l79 34-79 34-79-34z",
+                      "M26 68l79 34 79-34",
+                      "M26 87l79 34 79-34",
+                      "M26 106l79 34 79-34",
+                    ][i]
+                  }
+                  stroke-width="2.6"
+                />
+                <path d="M105 15v123" stroke-dasharray="3 6" opacity=".65" />
+              </svg>
+            </div>
+            <div>
+              <p class="eyebrow">
+                Étape {i + 1} sur {method.length}
+              </p>
+              {isPage ? <h2>{title}</h2> : <h3>{title}</h3>}
+              <p>{text}</p>
+              <p class="method-result">{result}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+<script>
+  for (const stage of document.querySelectorAll<HTMLElement>("[data-method]")) {
+    const tabs = stage.querySelector<HTMLElement>(".method-tabs");
+    const buttons = [
+      ...stage.querySelectorAll<HTMLButtonElement>(".method-tabs button"),
+    ];
+    const panels = [...stage.querySelectorAll<HTMLElement>(".method-step")];
+    if (!tabs || !buttons.length) continue;
+    tabs.setAttribute("role", "tablist");
+    tabs.hidden = false;
+    const select = (index: number, focus = false) => {
+      buttons.forEach((button, i) => {
+        const active = i === index;
+        button.setAttribute("aria-selected", String(active));
+        button.tabIndex = active ? 0 : -1;
+        panels[i].hidden = !active;
+      });
+      if (focus) buttons[index].focus();
+    };
+    buttons.forEach((button, i) => {
+      button.setAttribute("role", "tab");
+      panels[i].setAttribute("role", "tabpanel");
+      panels[i].setAttribute("aria-labelledby", button.id);
+      panels[i].tabIndex = 0;
+      button.addEventListener("click", () => select(i));
+      button.addEventListener("keydown", (event) => {
+        const count = buttons.length;
+        const target = {
+          ArrowLeft: (i + count - 1) % count,
+          ArrowRight: (i + 1) % count,
+          Home: 0,
+          End: count - 1,
+        }[event.key];
+        if (target === undefined) return;
+        event.preventDefault();
+        select(target, true);
+      });
+    });
+    select(0);
+  }
+</script>

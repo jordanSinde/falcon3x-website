@@ -1,0 +1,17 @@
+# Visuels et droits
+
+| V4                     | Observation                                                                                                  | Traitement                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| Hero                   | URL Googleusercontent commune aux deux fichiers. La récupération redirige vers une page de connexion Google. | Architecture SVG originale, animable et statique sans script.                                    |
+| Retail, Horeca, Flotte | Trois URL Googleusercontent communes aux maquettes. Les requêtes retournent une page de connexion.           | Illustrations sectorielles originales, servies en AVIF puis WebP.                                |
+| Risk Management        | PNG base64 de 1 200 × 896. Provenance et droit de publication à confirmer.                                   | Illustration sectorielle originale représentant des plans techniques.                            |
+| Signature Falcon3X     | Symbole présent dans les deux maquettes, pas de fichier de marque séparé dans le dépôt.                      | Favicon et symbole vectoriel adaptés de la géométrie fournie. Faire confirmer le fichier maître. |
+| Capture produit        | Aucune capture authentifiée fournie.                                                                         | Les légendes identifient les illustrations sectorielles sur les fiches.                          |
+
+Les visuels sectoriels sont issus d’une seule planche créée avec l’outil intégré ImageGen, puis recadrée en quatre fichiers WebP de 764 × 508. La commande de génération décrit quatre vues photoréalistes indépendantes, une allée d’entrepôt, une salle de restaurant, un parc de véhicules utilitaires et des plans techniques sur un bureau graphite, en palette bleu nuit et argent, sans texte ni marque. Les fichiers se trouvent dans `src/assets/images/`. Une carte de partage sociale distincte reprend la scène architecturale et la marque.
+
+Pour remplacer les illustrations, obtenir des captures par produit, une autorisation écrite, les versions source au format natif et un descriptif de chaque module visible. Masquer les données client. Fournir le logo maître et les règles de marque si elles existent.
+
+### Prompt de la planche ImageGen
+
+> Stylized editorial architecture photography contact sheet, landscape 3:2, exactly 2×2 equal frameless tiles with straight seams at the exact center, no gutter. Four independent, realistic architectural environments for an enterprise engineering website. Upper left: symmetric wholesale distribution warehouse aisle with orderly navy shelving and cardboard stock. Upper right: refined hotel restaurant interior with blue upholstery, restrained warm pendant lighting. Lower left: oblique aerial view of aligned commercial vans at fleet depot. Lower right: overhead view of architectural plans and a brushed steel ruler on graphite desk, for operational risk. Consistent deep midnight graphite, denim blue, silver and restrained natural tones, rich readable midtones, editorial photographs, no text, logos, typography, collage overlays, or people. Each tile is cropped independently and must have central composition. Full bleed.

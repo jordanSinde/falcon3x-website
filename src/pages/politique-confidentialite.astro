@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import PageIntro from "../components/ui/PageIntro.astro";
+const crumbs = [
+  { title: "Confidentialité", href: "/politique-confidentialite/" },
+];
+const description =
+  "Comprendre le traitement des informations transmises via le formulaire Falcon3X et choisir vos préférences de mesure d’audience.";
+const analytics = Boolean(import.meta.env.PUBLIC_ANALYTICS_ID);
+---
+
+<Base title="Politique de confidentialité" {description} {crumbs} noindex>
+  <PageIntro
+    title="Politique de confidentialité."
+    intro={description}
+    {crumbs}
+  />
+  <div class="section frame legal-copy">
+    <h2>Demandes de contact</h2>
+    <p>
+      Falcon3X utilise les coordonnées et le message que vous transmettez pour
+      traiter votre demande et poursuivre l’échange. L’entreprise et le
+      téléphone sont facultatifs. La notification inclut aussi la page source,
+      la date et une référence de demande.
+    </p>
+    <h2>Prestataires techniques</h2>
+    <p>
+      Cloudflare Turnstile vérifie les soumissions automatisées. Resend achemine
+      les demandes par email vers Falcon3X et peut envoyer un accusé de
+      réception. Le site ne conserve pas de registre de prospects. Les demandes
+      transmises sont traitées depuis la messagerie.
+    </p>
+    <h2>Mesure d’audience</h2>
+    <p>
+      {
+        analytics
+          ? "Vous pouvez autoriser ou refuser la mesure d’audience depuis le pied de page et modifier votre choix à tout moment. Les champs du formulaire ne sont pas transmis à l’outil de mesure."
+          : "Aucun outil externe de mesure d’audience n’est activé sur ce site."
+      }
+    </p>
+    <h2>Questions sur vos informations</h2>
+    <p>
+      Vous pouvez écrire à Falcon3X via le <a
+        class="text-link"
+        href="/contact/?besoin=autre">formulaire de contact</a
+      > pour poser une question ou demander l’accès, la rectification ou la suppression
+      de vos informations. Évitez d’y transmettre des données sensibles.
+    </p>
+  </div>
+</Base>

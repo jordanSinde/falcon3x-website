@@ -1,0 +1,90 @@
+[
+  {
+    "id": "direction-pilotage",
+    "title": "Direction et pilotage",
+    "seoTitle": "Logiciel de pilotage d’entreprise",
+    "short": "Consolidez vos indicateurs pour éclairer les décisions de direction.",
+    "description": "Rapprochez les données financières et opérationnelles pour suivre l’activité, comparer les entités et arbitrer sur des indicateurs partagés.",
+    "order": 1,
+    "sections": [
+      {
+        "title": "Des décisions sur une base commune",
+        "text": "Lorsque les chiffres sont recomposés à la main, leur lecture arrive tard et leur origine devient difficile à vérifier. Nous partons des décisions à prendre pour identifier les données et les écarts à suivre."
+      },
+      {
+        "title": "Organiser la consolidation",
+        "text": "Nous définissons les règles de rapprochement, la fréquence des mises à jour et les accès. Les tableaux de bord peuvent distinguer la vue consolidée et le détail par activité ou par site."
+      }
+    ],
+    "related": [
+      "/services/developpement-logiciel-sur-mesure/",
+      "/services/integration-systemes/"
+    ]
+  },
+  {
+    "id": "management-coordination",
+    "title": "Management et coordination",
+    "seoTitle": "Coordination des équipes et workflows",
+    "short": "Clarifiez les rôles, les validations et les passages de relais.",
+    "description": "Structurez la coordination des équipes autour de workflows, de responsabilités et d’un suivi partagé des opérations.",
+    "order": 2,
+    "sections": [
+      {
+        "title": "Rendre les responsabilités visibles",
+        "text": "Nous distinguons les décisions, les validations et les tâches de réalisation. Chaque étape doit pouvoir être affectée, suivie et reprise en cas d’absence."
+      },
+      {
+        "title": "Simplifier les passages de relais",
+        "text": "Nous étudions les délais, les notifications et les exceptions afin que les responsables puissent savoir ce qui avance et ce qui attend une décision."
+      }
+    ],
+    "related": [
+      "/services/digitalisation-entreprise/",
+      "/services/developpement-application-web/"
+    ]
+  },
+  {
+    "id": "execution-metier",
+    "title": "Exécution métier",
+    "seoTitle": "Applications métier pour les opérations",
+    "short": "Outiller le travail réel, au bureau comme sur le terrain.",
+    "description": "Concevez des applications métier centrées sur les gestes des équipes opérationnelles, la continuité du travail et la qualité de saisie.",
+    "order": 3,
+    "sections": [
+      {
+        "title": "Observer le poste de travail",
+        "text": "Une intervention terrain, une réception de marchandises ou une vente ont des besoins distincts. L’observation des gestes et des interruptions permet de prioriser les bons écrans."
+      },
+      {
+        "title": "Capturer l’information à la source",
+        "text": "Nous définissons les données utiles au moment de l’action, les validations et les cas d’exception. Les informations peuvent ensuite alimenter les équipes de coordination et de pilotage."
+      }
+    ],
+    "related": [
+      "/services/developpement-application-mobile/",
+      "/services/developpement-application-web/"
+    ]
+  },
+  {
+    "id": "donnees-intelligence",
+    "title": "Données et intelligence",
+    "seoTitle": "Données et Business Intelligence pour les entreprises",
+    "short": "Transformez les données opérationnelles en indicateurs exploitables.",
+    "description": "Rendez vos données plus fiables et construisez des indicateurs qui éclairent les décisions de votre PME ou de votre groupe.",
+    "order": 4,
+    "sections": [
+      {
+        "title": "Remonter à l’origine des chiffres",
+        "text": "Nous identifions les sources, les doublons et les définitions divergentes. Un indicateur documenté précise sa règle de calcul, sa fréquence et le responsable de la donnée."
+      },
+      {
+        "title": "Préparer les usages analytiques",
+        "text": "La consolidation rend possibles des comparaisons et des alertes utiles. Les possibilités de prévision s’étudient à partir du volume, de l’historique et de la fiabilité des données."
+      }
+    ],
+    "related": [
+      "/services/integration-systemes/",
+      "/services/developpement-logiciel-sur-mesure/"
+    ]
+  }
+]

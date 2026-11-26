@@ -1,0 +1,228 @@
+[
+  {
+    "id": "developpement-logiciel-sur-mesure",
+    "title": "Développement logiciel sur mesure",
+    "seoTitle": "Développement logiciel sur mesure au Cameroun",
+    "short": "Créez un logiciel autour de vos processus, de vos équipes et de vos données.",
+    "description": "Falcon3X conçoit des logiciels sur mesure au Cameroun pour unifier les processus métier, les données et les outils des entreprises.",
+    "order": 1,
+    "sections": [
+      {
+        "title": "Quand ce service devient utile",
+        "text": "Les tableurs, applications isolées et saisies répétées compliquent le travail dès que plusieurs équipes partagent un même processus."
+      },
+      {
+        "title": "Notre approche",
+        "text": "Nous observons les flux, sélectionnons un premier périmètre utile et validons les parcours avec les futurs utilisateurs avant d’étendre le logiciel."
+      },
+      {
+        "title": "Périmètre d’intervention",
+        "text": "Le cadrage permet de retenir les chantiers qui ont le plus de valeur pour vos équipes.",
+        "items": [
+          "Architecture et modélisation métier",
+          "Interfaces et règles d’accès",
+          "Intégration, reprise de données et mise en service"
+        ]
+      },
+      {
+        "title": "Bénéfices attendus",
+        "text": "Un socle commun permet de limiter les ressaisies et de travailler sur des informations cohérentes entre équipes."
+      }
+    ],
+    "sectors": [
+      "/secteurs/commerce-distribution/",
+      "/secteurs/services-entreprises/"
+    ],
+    "related": [
+      "/services/developpement-application-web/",
+      "/services/integration-systemes/"
+    ],
+    "faq": [
+      {
+        "question": "Peut-on conserver une partie de nos outils ?",
+        "answer": "Oui, leur rôle est défini au cadrage. Nous étudions ensuite les interfaces et les données qu’il faut échanger avec le nouveau logiciel."
+      }
+    ]
+  },
+  {
+    "id": "developpement-application-web",
+    "title": "Développement d’application web",
+    "seoTitle": "Développement d’application web métier",
+    "short": "Mettez vos outils métier à disposition de vos équipes dans le navigateur.",
+    "description": "Concevez un portail, un espace de gestion ou une application web métier accessible aux équipes selon leurs rôles.",
+    "order": 2,
+    "sections": [
+      {
+        "title": "Quand ce service devient utile",
+        "text": "Les équipes éloignées des bureaux et les partenaires ont parfois besoin d’un même service sans passer par l’installation d’un logiciel sur chaque poste."
+      },
+      {
+        "title": "Notre approche",
+        "text": "Nous définissons les parcours par rôle, les exigences d’accessibilité et les conditions d’accès, puis validons l’interface sur les appareils utilisés."
+      },
+      {
+        "title": "Périmètre d’intervention",
+        "text": "Le cadrage permet de retenir les chantiers qui ont le plus de valeur pour vos équipes.",
+        "items": [
+          "Portails internes et partenaires",
+          "Workflows et interfaces de gestion",
+          "Authentification, droits et intégration API"
+        ]
+      },
+      {
+        "title": "Bénéfices attendus",
+        "text": "Les équipes bénéficient d’un point d’accès commun et de mises à jour centralisées. Les droits d’accès s’ajustent aux responsabilités."
+      }
+    ],
+    "sectors": [
+      "/secteurs/services-entreprises/",
+      "/secteurs/commerce-distribution/"
+    ],
+    "related": [
+      "/services/developpement-logiciel-sur-mesure/",
+      "/services/developpement-application-mobile/"
+    ],
+    "faq": [
+      {
+        "question": "Une application web peut-elle remplacer un outil interne ?",
+        "answer": "Cela dépend des données, des intégrations et des conditions de travail. Nous inventorions ces contraintes pour définir le périmètre de remplacement."
+      }
+    ]
+  },
+  {
+    "id": "developpement-application-mobile",
+    "title": "Développement d’application mobile",
+    "seoTitle": "Développement d’application mobile métier",
+    "short": "Accompagnez les opérations terrain avec des parcours adaptés au mobile.",
+    "description": "Falcon3X conçoit des applications mobiles métier pour la collecte, le suivi et l’exécution des opérations sur le terrain.",
+    "order": 3,
+    "sections": [
+      {
+        "title": "Quand ce service devient utile",
+        "text": "Les informations collectées à distance sont parfois réintroduites plus tard, ce qui retarde le suivi et multiplie les erreurs de transcription."
+      },
+      {
+        "title": "Notre approche",
+        "text": "Nous concevons les parcours en tenant compte du terminal, de la connectivité, du temps de saisie et de la confidentialité des données."
+      },
+      {
+        "title": "Périmètre d’intervention",
+        "text": "Le cadrage permet de retenir les chantiers qui ont le plus de valeur pour vos équipes.",
+        "items": [
+          "Parcours pour agents et équipes itinérantes",
+          "Collecte et validation au poste de travail",
+          "Synchronisation avec le système d’information"
+        ]
+      },
+      {
+        "title": "Bénéfices attendus",
+        "text": "Les équipes saisissent les informations au moment de l’action et les responsables peuvent suivre les opérations à partir du même flux."
+      }
+    ],
+    "sectors": [
+      "/secteurs/transport-logistique/",
+      "/secteurs/commerce-distribution/"
+    ],
+    "related": [
+      "/services/developpement-application-web/",
+      "/services/integration-systemes/"
+    ],
+    "faq": [
+      {
+        "question": "Peut-on prévoir un mode hors connexion ?",
+        "answer": "Ce besoin se vérifie au cadrage. Les données accessibles hors ligne et les règles de résolution des conflits dépendent du processus concerné."
+      }
+    ]
+  },
+  {
+    "id": "digitalisation-entreprise",
+    "title": "Digitalisation d’entreprise",
+    "seoTitle": "Digitalisation des processus d’entreprise",
+    "short": "Simplifiez les processus avant de les outiller.",
+    "description": "Identifiez les chantiers de digitalisation utiles pour tracer les validations, fiabiliser les échanges et réduire les doubles saisies.",
+    "order": 4,
+    "sections": [
+      {
+        "title": "Quand ce service devient utile",
+        "text": "Des demandes dispersées entre courriels, fichiers et échanges informels rendent difficile le suivi des responsabilités et des délais."
+      },
+      {
+        "title": "Notre approche",
+        "text": "Nous cartographions le processus, distinguons les étapes nécessaires et priorisons un premier parcours selon sa fréquence et ses points de friction."
+      },
+      {
+        "title": "Périmètre d’intervention",
+        "text": "Le cadrage permet de retenir les chantiers qui ont le plus de valeur pour vos équipes.",
+        "items": [
+          "Cartographie et priorisation des flux",
+          "Formulaires, validations et traçabilité",
+          "Plan de déploiement et accompagnement des équipes"
+        ]
+      },
+      {
+        "title": "Bénéfices attendus",
+        "text": "Les demandes disposent d’un statut partagé. Les responsables peuvent localiser les points d’attente et mesurer leur évolution."
+      }
+    ],
+    "sectors": [
+      "/secteurs/services-entreprises/",
+      "/secteurs/hotellerie-restauration/"
+    ],
+    "related": [
+      "/services/developpement-logiciel-sur-mesure/",
+      "/services/integration-systemes/"
+    ],
+    "faq": [
+      {
+        "question": "Faut-il digitaliser tous les processus de front ?",
+        "answer": "Un premier processus bien délimité permet de tester les règles et l’adoption avant d’envisager d’autres chantiers."
+      }
+    ]
+  },
+  {
+    "id": "integration-systemes",
+    "title": "Intégration de systèmes",
+    "seoTitle": "Intégration de systèmes et interconnexion SI",
+    "short": "Faites circuler les bonnes données entre vos outils.",
+    "description": "Connectez vos logiciels métier, ERP et applications de gestion autour d’échanges documentés et de règles de données communes.",
+    "order": 5,
+    "sections": [
+      {
+        "title": "Quand ce service devient utile",
+        "text": "Une donnée copiée d’un outil à l’autre peut être modifiée, perdue ou dupliquée, surtout lorsque plusieurs applications gèrent les mêmes objets."
+      },
+      {
+        "title": "Notre approche",
+        "text": "Nous inventorions les systèmes, désignons les sources de référence et définissons les fréquences d’échange, les rapprochements et le traitement des erreurs."
+      },
+      {
+        "title": "Périmètre d’intervention",
+        "text": "Le cadrage permet de retenir les chantiers qui ont le plus de valeur pour vos équipes.",
+        "items": [
+          "Interfaces API et échanges de fichiers",
+          "Mappage et synchronisation de données",
+          "Reprise, contrôles et suivi des flux"
+        ]
+      },
+      {
+        "title": "Bénéfices attendus",
+        "text": "Les équipes limitent les saisies répétées et disposent de moyens pour identifier et traiter les écarts entre systèmes."
+      }
+    ],
+    "sectors": [
+      "/secteurs/commerce-distribution/",
+      "/secteurs/transport-logistique/",
+      "/secteurs/services-entreprises/"
+    ],
+    "related": [
+      "/services/developpement-logiciel-sur-mesure/",
+      "/services/digitalisation-entreprise/"
+    ],
+    "faq": [
+      {
+        "question": "Est-il possible d’intégrer un système ancien ?",
+        "answer": "Nous vérifions ses interfaces, ses formats d’export et les droits disponibles. Les options d’intégration dépendent de ces capacités et de la fiabilité attendue."
+      }
+    ]
+  }
+]

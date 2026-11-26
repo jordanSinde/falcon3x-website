@@ -1,0 +1,85 @@
+[
+  {
+    "id": "commerce-distribution",
+    "title": "Commerce et distribution",
+    "seoTitle": "Logiciels pour le commerce et la distribution",
+    "short": "Alignez les décisions d’achat, les ventes et les flux de stock.",
+    "description": "Découvrez comment Falcon3X aborde la gestion commerciale et les flux de stock pour les grossistes, détaillants et distributeurs.",
+    "order": 1,
+    "sections": [
+      {
+        "title": "Des flux qui se répondent",
+        "text": "L’achat, la réception et la vente modifient la disponibilité d’un même produit. Une donnée de référence et des règles de mise à jour partagées facilitent la coordination."
+      },
+      {
+        "title": "Les points à cadrer",
+        "text": "Nous étudions les sites, les circuits de vente et les outils de stock ou de comptabilité. Falcon3X Retail constitue une piste à évaluer selon votre organisation."
+      }
+    ],
+    "related": ["/solutions/retail/", "/services/integration-systemes/"]
+  },
+  {
+    "id": "hotellerie-restauration",
+    "title": "Hôtellerie et restauration",
+    "seoTitle": "Logiciels pour l’hôtellerie et la restauration",
+    "short": "Reliez les opérations d’accueil, de salle et de cuisine.",
+    "description": "Découvrez l’approche Falcon3X pour la coordination des hôtels, restaurants et bars et la digitalisation de leurs processus.",
+    "order": 2,
+    "sections": [
+      {
+        "title": "Le service se joue en temps réel",
+        "text": "Les équipes accueillent les clients et coordonnent les opérations en parallèle. Les interfaces doivent rester lisibles lorsque le rythme accélère et rendre les passages de relais explicites."
+      },
+      {
+        "title": "Partir du fonctionnement de l’établissement",
+        "text": "Nous identifions les usages propres à l’hébergement, à la restauration et au bar. Le périmètre peut couvrir une activité ou les échanges entre plusieurs services."
+      }
+    ],
+    "related": ["/solutions/horeca/", "/services/digitalisation-entreprise/"]
+  },
+  {
+    "id": "transport-logistique",
+    "title": "Transport et logistique",
+    "seoTitle": "Logiciels pour le transport et la logistique",
+    "short": "Coordonnez les équipes terrain et le suivi des moyens roulants.",
+    "description": "Découvrez comment Falcon3X aborde le suivi de flotte, les outils terrain et la coordination des opérations logistiques.",
+    "order": 3,
+    "sections": [
+      {
+        "title": "Garder une visibilité sur le terrain",
+        "text": "L’exploitation repose sur des informations qui arrivent de plusieurs sites et véhicules. Le suivi doit distinguer les décisions de planification et les remontées d’événements."
+      },
+      {
+        "title": "Outiller la maintenance et les remontées",
+        "text": "Nous abordons les données du parc, les étapes d’intervention et les circuits de validation. Le choix du terminal et les conditions de connexion guident les parcours terrain."
+      }
+    ],
+    "related": [
+      "/solutions/flotte/",
+      "/services/developpement-application-mobile/"
+    ]
+  },
+  {
+    "id": "services-entreprises",
+    "title": "Services aux entreprises",
+    "seoTitle": "Logiciels pour les services aux entreprises",
+    "short": "Structurez les demandes, les validations et le suivi d’activité.",
+    "description": "Falcon3X accompagne les entreprises de services dans la digitalisation des workflows, la coordination et le suivi des risques.",
+    "order": 4,
+    "sections": [
+      {
+        "title": "Rendre les dossiers lisibles",
+        "text": "Une prestation fait intervenir plusieurs rôles, de la demande initiale à la validation. Identifier le statut et le responsable d’un dossier facilite la coordination."
+      },
+      {
+        "title": "Tracer les décisions et les contrôles",
+        "text": "Nous étudions les circuits d’approbation, les données de référence et les responsabilités pour concevoir un outil partagé par les équipes de prestation et de pilotage."
+      }
+    ],
+    "related": [
+      "/services/developpement-application-web/",
+      "/services/digitalisation-entreprise/",
+      "/solutions/risk-management/"
+    ]
+  }
+]

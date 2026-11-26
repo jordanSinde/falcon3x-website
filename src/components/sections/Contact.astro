@@ -1,0 +1,18 @@
+---
+import ContactForm from "../forms/ContactForm.astro";
+const { page = false } = Astro.props as { page?: boolean };
+---
+
+<section class="section contact dark" id="contact" data-reveal-group>
+  <div class="frame contact-grid">
+    <div>
+      {!page && <h2 data-reveal>Parlons de votre projet.</h2>}
+      <p data-reveal>
+        Décrivez les processus à améliorer, les outils en place et les équipes
+        concernées. Nous pourrons partir d’un exemple concret pour cadrer votre
+        besoin.
+      </p>
+    </div>
+    <ContactForm />
+  </div>
+</section>

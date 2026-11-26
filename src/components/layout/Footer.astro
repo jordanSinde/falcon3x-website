@@ -1,0 +1,54 @@
+---
+import Brand from "./Brand.astro";
+import { navigation } from "../../lib/site";
+import { publishedEditorial } from "../../lib/editorial";
+const editorial = await publishedEditorial();
+---
+
+<footer class="site-footer dark">
+  <div class="frame">
+    <div class="footer-grid">
+      <div>
+        <Brand />
+        <p>Ingénierie logicielle B2B<br />et plateformes d’entreprise.</p>
+      </div>
+      <nav aria-label="Plan du site">
+        <p class="footer-label">Explorer</p>
+        {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
+      </nav>
+      <nav aria-label="L’agence">
+        <p class="footer-label">Falcon3X</p>
+        <a href="/a-propos/">À propos</a>
+        {
+          editorial.some(({ data }) => data.type === "case-study") && (
+            <a href="/realisations/">Réalisations</a>
+          )
+        }
+        {
+          editorial.some(({ data }) => data.type !== "case-study") && (
+            <a href="/ressources/">Ressources</a>
+          )
+        }
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <small>© {new Date().getFullYear()} Falcon3X</small>
+      <a href="/politique-confidentialite/">Confidentialité</a>
+      <details data-analytics-settings hidden>
+        <summary>Préférences de mesure d’audience</summary>
+        <p role="status" data-consent-status>
+          La mesure d’audience est désactivée par défaut.
+        </p>
+        <div class="button-row">
+          <button class="button button--outline" type="button" data-consent-yes
+            >Accepter</button
+          >
+          <button class="button button--outline" type="button" data-consent-no
+            >Refuser</button
+          >
+        </div>
+      </details>
+    </div>
+  </div>
+</footer>

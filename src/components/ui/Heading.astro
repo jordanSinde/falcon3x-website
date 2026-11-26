@@ -1,0 +1,17 @@
+---
+const { title, intro } = Astro.props as {
+  title: string;
+  intro?: string;
+};
+---
+
+<div class="section-heading">
+  <h2 data-reveal>{title}</h2>
+  {
+    intro && (
+      <p class="section-intro" data-reveal>
+        {intro}
+      </p>
+    )
+  }
+</div>

@@ -1,0 +1,12 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "outline";
+  event?: "request_demo_click" | "cta_click";
+}
+const { href, variant = "primary", event = "cta_click" } = Astro.props;
+---
+
+<a href={href} class:list={["button", `button--${variant}`]} data-event={event}
+  ><slot /></a
+>

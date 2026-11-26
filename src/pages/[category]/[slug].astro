@@ -1,0 +1,184 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PageIntro from "../../components/ui/PageIntro.astro";
+import SolutionImage from "../../components/ui/SolutionImage.astro";
+import Faq from "../../components/ui/Faq.astro";
+import Cta from "../../components/ui/Cta.astro";
+import { catalog, catalogKeys, entryPath, type Catalog } from "../../lib/site";
+import { published, relatedLinks } from "../../lib/content";
+import { method, publishedEditorial } from "../../lib/editorial";
+
+export async function getStaticPaths() {
+  const entries = (
+    await Promise.all(
+      catalogKeys.map(async (category) =>
+        (await published(category)).map((entry) => ({
+          params: { category, slug: entry.id },
+          props: { entry },
+        })),
+      ),
+    )
+  ).flat();
+  const cases = (await publishedEditorial()).filter(
+    ({ data }) => data.type === "case-study",
+  );
+  return [
+    ...entries,
+    ...cases.map((entry) => ({
+      params: { category: "realisations", slug: entry.id },
+      props: { entry },
+    })),
+  ];
+}
+const { entry } = Astro.props as {
+  entry: CollectionEntry<Catalog | "editorial">;
+};
+const { id, data, collection } = entry;
+const family =
+  collection === "editorial"
+    ? { name: "Réalisations", href: "/realisations/" }
+    : { name: catalog[collection].name, href: `/${collection}/` };
+const href =
+  collection === "editorial"
+    ? `/realisations/${id}/`
+    : entryPath(collection, id);
+const crumbs = [
+  { title: family.name, href: family.href },
+  { title: data.title, href },
+];
+const solution = collection === "solutions" ? entry.data : undefined;
+const service = collection === "services" ? entry.data : undefined;
+const contactUrl = solution
+  ? `/contact/?besoin=${encodeURIComponent(solution.need)}&source=${encodeURIComponent(href)}`
+  : "/contact/";
+const related = "related" in data ? await relatedLinks(data.related) : [];
+const sectors = service ? await relatedLinks(service.sectors) : [];
+const schema = solution
+  ? {
+      "@type": "SoftwareApplication",
+      name: data.title,
+      description: data.description,
+      applicationCategory: "BusinessApplication",
+    }
+  : service
+    ? {
+        "@type": "Service",
+        name: data.title,
+        description: data.description,
+        provider: { "@id": new URL("/#organisation", Astro.site).href },
+        areaServed: "Cameroun",
+      }
+    : collection === "editorial"
+      ? {
+          "@type": "Article",
+          headline: data.title,
+          description: data.description,
+          datePublished: entry.data.date.toISOString(),
+          inLanguage: "fr",
+        }
+      : undefined;
+---
+
+<Base
+  title={"seoTitle" in data ? data.seoTitle : data.title}
+  description={data.description}
+  {crumbs}
+  {schema}
+  social={solution
+    ? { path: `/images/partage-${solution.image}.jpg`, alt: solution.alt }
+    : undefined}
+  view={solution ? "solution_view" : service ? "service_view" : undefined}
+>
+  <PageIntro
+    title={data.title}
+    intro={data.description}
+    {crumbs}
+    cta={contactUrl}
+    demo={Boolean(solution)}
+  />
+  {
+    solution && (
+      <figure class="frame product-figure">
+        <>
+          <SolutionImage
+            image={solution.image}
+            alt={solution.alt}
+            sizes="(min-width: 64rem) 72vw, 92vw"
+          />
+          <figcaption>Illustration sectorielle · {solution.sector}</figcaption>
+        </>
+      </figure>
+    )
+  }
+  {
+    "sections" in data ? (
+      <div class="frame section editorial-list">
+        {data.sections.map(({ title, text, items }) => (
+          <section class="editorial-row">
+            <h2>{title}</h2>
+            <div>
+              <p>{text}</p>
+              {items && (
+                <ul>
+                  {items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+        ))}
+        {service && (
+          <>
+            <section class="editorial-row">
+              <h2>La méthode de travail</h2>
+              <div>
+                <ol>
+                  {method.map(({ label, result }) => (
+                    <li>
+                      <strong>{label}</strong> · {result}
+                    </li>
+                  ))}
+                </ol>
+                <a class="text-link" href="/methode/">
+                  Découvrir notre méthode
+                </a>
+              </div>
+            </section>
+            {sectors.length > 0 && (
+              <section class="editorial-row">
+                <h2>Secteurs concernés</h2>
+                <div class="related-list">
+                  {sectors.map(({ href, title }) => (
+                    <a href={href}>{title}</a>
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
+        )}
+        {related.length > 0 && (
+          <section class="editorial-row">
+            <h2>
+              {service ? "Services complémentaires" : "À explorer également"}
+            </h2>
+            <div class="related-list">
+              {related.map(({ href, title }) => (
+                <a href={href}>{title}</a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    ) : (
+      <article class="frame section legal-copy">
+        {data.body.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </article>
+    )
+  }
+  {"faq" in data && data.faq.length > 0 && <Faq items={data.faq} />}
+  <Cta href={contactUrl} demo={Boolean(solution)} />
+</Base>

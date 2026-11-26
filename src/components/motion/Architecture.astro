@@ -1,0 +1,173 @@
+---
+const layers = [
+  {
+    y: 363,
+    x: -20,
+    angle: -7,
+    top: "#142338",
+    face: "#0c1726",
+    edge: "#6f89b3",
+    opacity: 0.9,
+  },
+  {
+    y: 280,
+    x: 30,
+    angle: 8,
+    top: "#173e6b",
+    face: "#122642",
+    edge: "#8eb8ec",
+    opacity: 0.8,
+  },
+  {
+    y: 192,
+    x: -22,
+    angle: -8,
+    top: "#2b63b3",
+    face: "#173d80",
+    edge: "#91bbff",
+    opacity: 0.74,
+  },
+  {
+    y: 101,
+    x: 16,
+    angle: 5,
+    top: "#5194ef",
+    face: "#214b95",
+    edge: "#d3e5ff",
+    opacity: 0.64,
+  },
+];
+const chip = "M-46 0L0-20l46 20L0 20z";
+---
+
+<figure class="architecture">
+  <svg
+    class="architecture-art"
+    viewBox="0 0 650 520"
+    role="img"
+    aria-labelledby="arch-title arch-desc"
+    width="650"
+    height="520"
+  >
+    <title id="arch-title">Architecture logicielle en quatre couches</title>
+    <desc id="arch-desc"
+      >Quatre modules de verre et de métal représentent la direction, les
+      équipes, les opérations et les données. Ils s’alignent à mesure que la
+      page défile.</desc
+    >
+    <defs>
+      <pattern
+        id="arch-grid"
+        width="36"
+        height="36"
+        patternUnits="userSpaceOnUse"
+      >
+        <path d="M36 0H0V36" fill="none" stroke="#acc7ff" stroke-opacity=".12"
+        ></path>
+        <circle cx="0" cy="0" r="1.2" fill="#acc7ff" opacity=".4"></circle>
+      </pattern>
+      <linearGradient id="arch-light" x2=".88" y2="1">
+        <stop stop-color="#d5e8ff" stop-opacity=".38"></stop>
+        <stop offset="1" stop-color="#1c4587" stop-opacity=".04"></stop>
+      </linearGradient>
+      <radialGradient id="arch-halo">
+        <stop stop-color="#367bdd" stop-opacity=".35"></stop>
+        <stop offset="1" stop-color="#183e83" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+    <ellipse cx="335" cy="285" rx="315" ry="235" fill="url(#arch-halo)"
+    ></ellipse>
+    <rect
+      x="24"
+      y="23"
+      width="602"
+      height="451"
+      fill="url(#arch-grid)"
+      opacity=".4"></rect>
+    <path
+      d="M38 368L326 477 613 368M38 382L326 491 613 382M38 396L326 505 613 396"
+      fill="none"
+      stroke="#95b8ee"
+      stroke-opacity=".16"></path>
+    <path
+      d="M326 38V482M100 197V408M552 197V408"
+      fill="none"
+      stroke="#acc7ff"
+      stroke-opacity=".27"
+      stroke-dasharray="3 8"></path>
+    <path
+      d="M24 48V23h25m552 0h25v25M24 450v24h25m552 0h25v-24"
+      fill="none"
+      stroke="#8aa9dc"
+      stroke-opacity=".5"></path>
+    {
+      layers.map(({ x, y, angle, top, face, edge, opacity }, i) => (
+        <g transform={`translate(326 ${y})`}>
+          <g
+            data-layer
+            data-x={x}
+            data-angle={angle}
+            data-shift={(i - 1.5) * 45}
+            transform={`translate(${x} 0) rotate(${angle})`}
+          >
+            <path
+              d="M-211 0L0 89l211-89v20L0 109l-211-89z"
+              fill={face}
+              stroke={edge}
+              stroke-opacity=".53"
+            />
+            <path
+              d="M-211 0 0-89 211 0 0 89Z"
+              fill={top}
+              fill-opacity={opacity}
+              stroke={edge}
+              stroke-width="1.4"
+            />
+            <path d="M-211 0 0-89 211 0 0 89Z" fill="url(#arch-light)" />
+            <path
+              d="M-183 0 0-77 183 0 0 77ZM-147 0 0-62 147 0 0 62ZM-94 0 0-40 94 0 0 40Z"
+              fill="none"
+              stroke={edge}
+              stroke-opacity=".38"
+            />
+            <path
+              d="M-164 9l53-22 58 24 38-16m-93-34 59 25m95-28-51 22M72 44l-46-20 43-18 46 19m17-53-31 13 44 19 29-12M-68 39l30-13"
+              fill="none"
+              stroke={edge}
+              stroke-opacity=".84"
+              stroke-width="1.3"
+            />
+            <path
+              d={chip}
+              transform="translate(0 7)"
+              fill={face}
+              stroke={edge}
+              stroke-opacity=".6"
+            />
+            <path d={chip} fill={top} stroke={edge} />
+            <path d="M-22 0 0-9 22 0 0 9Z" fill={edge} opacity=".75" />
+            <g fill={edge}>
+              <>
+                <circle cx="-164" cy="9" r="2.5" />
+                <circle cx="132" cy="-28" r="2.5" />
+                <circle cx="-108" cy="-39" r="2" />
+                <circle cx="115" cy="25" r="2.3" />
+                <circle cx="-68" cy="39" r="2" />
+              </>
+            </g>
+            <path
+              d="M0 90v19m-174-83 27 12m5 2 11 5m266 0 24-10m4-2 14-6"
+              stroke={edge}
+              stroke-opacity=".62"
+            />
+          </g>
+        </g>
+      ))
+    }
+  </svg>
+  <figcaption class="architecture-caption">
+    <span>Direction</span><span>Équipes</span><span>Opérations</span><span
+      >Données</span
+    >
+  </figcaption>
+</figure>

@@ -1,0 +1,119 @@
+---
+import { brand, indexable } from "../../lib/site";
+
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: { title: string; href: string }[];
+  schema?: Record<string, unknown>;
+  noindex?: boolean;
+  canonical?: boolean;
+  social?: { path: string; alt: string };
+}
+const {
+  title,
+  description,
+  crumbs = [],
+  schema,
+  noindex = false,
+  canonical = true,
+  social = {
+    path: "/images/falcon3x-partage.jpg",
+    alt: "Falcon3X, ingénierie logicielle B2B",
+  },
+} = Astro.props;
+const site = new URL("/", Astro.site);
+const page = new URL(Astro.url.pathname, site);
+const image = new URL(social.path, site).href;
+const documentTitle = `${title} | ${brand.name}`;
+const homepage = page.pathname === "/";
+const organization = `${site.href}#organisation`;
+const website = `${site.href}#site`;
+const graph = [
+  {
+    "@type": "Organization",
+    "@id": organization,
+    name: brand.name,
+    url: site.href,
+    logo: new URL("/icons/falcon.svg", site).href,
+  },
+  {
+    "@type": "WebSite",
+    "@id": website,
+    name: brand.name,
+    url: site.href,
+    inLanguage: brand.language,
+    publisher: { "@id": organization },
+  },
+  {
+    "@type": "WebPage",
+    "@id": page.href + "#page",
+    name: title,
+    description,
+    url: page.href,
+    inLanguage: brand.language,
+    isPartOf: { "@id": website },
+    ...(crumbs.length ? { breadcrumb: { "@id": page.href + "#fil" } } : {}),
+    ...(schema ? { mainEntity: { "@id": page.href + "#contenu" } } : {}),
+  },
+  ...(crumbs.length
+    ? [
+        {
+          "@type": "BreadcrumbList",
+          "@id": page.href + "#fil",
+          itemListElement: [{ title: "Accueil", href: "/" }, ...crumbs].map(
+            (item, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: item.title,
+              item: new URL(item.href, site).href,
+            }),
+          ),
+        },
+      ]
+    : []),
+  ...(schema
+    ? [{ ...schema, "@id": page.href + "#contenu", url: page.href }]
+    : []),
+];
+const structured = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": graph,
+}).replaceAll("<", "\\u003c");
+---
+
+<title>{documentTitle}</title>
+<meta name="description" content={description} />
+{(!indexable || noindex) && <meta name="robots" content="noindex, nofollow" />}
+{
+  import.meta.env.PUBLIC_SITE_VERIFICATION && homepage && (
+    <meta
+      name="google-site-verification"
+      content={import.meta.env.PUBLIC_SITE_VERIFICATION}
+    />
+  )
+}
+{canonical && <link rel="canonical" href={page.href} />}
+<meta
+  property="og:type"
+  content={schema?.["@type"] === "Article" ? "article" : "website"}
+/>
+<meta property="og:site_name" content={brand.name} />
+<meta property="og:locale" content={brand.locale} />
+<meta property="og:title" content={documentTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={page.href} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={social.alt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={documentTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={social.alt} />
+{
+  canonical && (
+    <script is:inline type="application/ld+json" set:html={structured} />
+  )
+}

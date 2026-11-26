@@ -1,0 +1,27 @@
+---
+import Heading from "./Heading.astro";
+const { items } = Astro.props as {
+  items: { question: string; answer: string }[];
+};
+---
+
+<section class="section faq" id="faq" data-reveal-group>
+  <div class="frame faq-grid">
+    <Heading title="Questions fréquentes" />
+    <div class="faq-items">
+      {
+        items.map(({ question, answer }, i) => (
+          <details data-reveal open={i === 0}>
+            <summary>
+              {question}
+              <span aria-hidden="true" />
+            </summary>
+            <div class="faq-answer">
+              <p>{answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

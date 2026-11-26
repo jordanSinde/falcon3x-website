@@ -1,0 +1,38 @@
+---
+import "../styles/global.css";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import Meta from "../components/seo/Meta.astro";
+import { brand } from "../lib/site";
+type Props = {
+  title: string;
+  description: string;
+  crumbs?: { title: string; href: string }[];
+  schema?: Record<string, unknown>;
+  noindex?: boolean;
+  canonical?: boolean;
+  social?: { path: string; alt: string };
+  view?: "solution_view" | "service_view";
+};
+const { view, ...meta } = Astro.props;
+---
+
+<!doctype html>
+<html lang={brand.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0D0E12" />
+    <link rel="icon" href="/icons/falcon.svg" type="image/svg+xml" />
+    <Meta {...meta} />
+  </head>
+  <body data-view={view} data-analytics={import.meta.env.PUBLIC_ANALYTICS_ID}>
+    <Header />
+    <main id="contenu" tabindex="-1"><slot /></main>
+    <Footer />
+    <script>
+      import { initAnalytics } from "../lib/analytics";
+      initAnalytics();
+    </script>
+  </body>
+</html>

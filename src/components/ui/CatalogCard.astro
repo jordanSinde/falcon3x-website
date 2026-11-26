@@ -1,0 +1,40 @@
+---
+const { title, short, href, mark } = Astro.props as {
+  title: string;
+  short: string;
+  href: string;
+  mark?: number;
+};
+const symbols = [
+  "M3 11l13-7 13 7-13 7z M3 17l13 7 13-7 M3 23l13 7 13-7",
+  "M16 3v26M3 16h26M7 7h18v18H7z M12 12h8v8h-8z",
+  "M5 11l11-6 11 6v12l-11 6-11-6z M5 11l11 6 11-6 M16 17v12",
+  "M4 25l6-7 4 3 7-12 7 4 M4 26h24 M4 7v19",
+];
+---
+
+<article class="catalog-card" data-reveal>
+  <a href={href}>
+    {
+      mark !== undefined && (
+        <svg
+          class="expertise-symbol"
+          width="40"
+          height="40"
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.15"
+          aria-hidden="true"
+        >
+          <path d={symbols[mark % symbols.length]} />
+        </svg>
+      )
+    }
+    <h3>{title}</h3>
+    <p>{short}</p>
+    <span class="text-link"
+      >En savoir plus <span class="sr-only">sur {title}</span></span
+    >
+  </a>
+</article>

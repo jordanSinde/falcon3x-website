@@ -1,0 +1,23 @@
+---
+import Button from "../ui/Button.astro";
+import Architecture from "../motion/Architecture.astro";
+---
+
+<section class="hero dark" data-signature>
+  <div class="frame hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow" data-hero>Agence d’ingénierie logicielle B2B</p>
+      <h1 data-hero>L’ingénierie de<br /> votre <em>entreprise.</em></h1>
+      <p class="hero-intro" data-hero>
+        Falcon3X conçoit des logiciels sur mesure et des plateformes
+        sectorielles pour piloter votre entreprise, coordonner vos équipes et
+        relier vos données à vos opérations.
+      </p>
+      <div class="button-row flex flex-wrap gap-3" data-hero>
+        <Button href="#contact">Démarrer un projet</Button>
+        <Button href="#solutions" variant="outline">Voir nos solutions</Button>
+      </div>
+    </div>
+    <Architecture />
+  </div>
+</section>

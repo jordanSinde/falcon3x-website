@@ -1,0 +1,24 @@
+[Unit]
+Description=Site Falcon3X (Astro)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=falcon3x
+Group=falcon3x
+WorkingDirectory=/srv/falcon3x/current
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/falcon3x/runtime.env
+ExecStart=/usr/bin/node /srv/falcon3x/current/dist/server/entry.mjs
+Restart=on-failure
+RestartSec=4
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

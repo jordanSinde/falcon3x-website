@@ -1,0 +1,12 @@
+<script>
+  const preference = matchMedia("(prefers-reduced-motion: reduce)");
+  const start = () => {
+    if (preference.matches || window.scrollY <= 4) return;
+    window.removeEventListener("scroll", start);
+    preference.removeEventListener("change", start);
+    void import("../../lib/motion/home").then(({ initMotion }) => initMotion());
+  };
+  window.addEventListener("scroll", start, { passive: true });
+  preference.addEventListener("change", start);
+  start();
+</script>

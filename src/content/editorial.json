@@ -1,0 +1,14 @@
+[
+  {
+    "id": "cartographier-processus-metier",
+    "type": "guide",
+    "title": "Cartographier un processus avant de le digitaliser",
+    "description": "Une grille pour repérer les étapes, les décisions et les données à mettre en commun.",
+    "date": "2026-11-26",
+    "draft": true,
+    "body": [
+      "Décrire un processus réel depuis son déclenchement. Relever le rôle, l’outil utilisé et le résultat attendu à chaque étape.",
+      "Repérer les décisions, les exceptions et les informations ressaisies. Le guide devra inclure une grille de cartographie à valider avec l’équipe Falcon3X."
+    ]
+  }
+]

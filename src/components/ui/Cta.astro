@@ -1,0 +1,25 @@
+---
+import Button from "./Button.astro";
+const { demo, href = "/contact/" } = Astro.props as {
+  demo?: boolean;
+  href?: string;
+};
+---
+
+<section class="dark section cta">
+  <div class="frame cta-grid">
+    <h2>{demo ? "Découvrons votre contexte." : "Parlons de votre projet."}</h2>
+    <div>
+      <p>
+        {
+          demo
+            ? "Présentez-nous votre organisation et vos besoins pour orienter l’échange sur la solution."
+            : "Décrivez vos processus, les outils en place et les équipes concernées. Nous discuterons du périmètre à étudier."
+        }
+      </p>
+      <Button href={href} event={demo ? "request_demo_click" : "cta_click"}
+        >{demo ? "Demander une présentation" : "Nous contacter"}</Button
+      >
+    </div>
+  </div>
+</section>

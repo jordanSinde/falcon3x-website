@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/sections/Hero.astro";
+import Expertises from "../components/sections/Expertises.astro";
+import Solutions from "../components/sections/Solutions.astro";
+import Method from "../components/sections/Method.astro";
+import Contact from "../components/sections/Contact.astro";
+import Faq from "../components/ui/Faq.astro";
+import Motion from "../components/ui/Motion.astro";
+import Heading from "../components/ui/Heading.astro";
+import { brand } from "../lib/site";
+import { commonFaq, publishedEditorial } from "../lib/editorial";
+const cases = (await publishedEditorial()).filter(
+  ({ data }) => data.type === "case-study",
+);
+---
+
+<Base
+  title="Agence d’ingénierie logicielle B2B au Cameroun"
+  description={brand.description}
+>
+  <Hero />
+  <Expertises />
+  <Solutions />
+  <Method />
+  {
+    cases.length > 0 && (
+      <section class="section">
+        <div class="frame">
+          <Heading title="Réalisations" />
+          <div class="related-list">
+            {cases.map(({ id, data }) => (
+              <a href={`/realisations/${id}/`}>{data.title}</a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+  <Faq items={commonFaq} />
+  <Contact />
+  <Motion />
+</Base>

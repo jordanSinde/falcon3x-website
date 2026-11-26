@@ -1,0 +1,119 @@
+---
+import Base from "../layouts/Base.astro";
+import PageIntro from "../components/ui/PageIntro.astro";
+import CatalogCard from "../components/ui/CatalogCard.astro";
+import SolutionCard from "../components/ui/SolutionCard.astro";
+import Cta from "../components/ui/Cta.astro";
+import Heading from "../components/ui/Heading.astro";
+import { catalog, catalogKeys, entryPath, type Catalog } from "../lib/site";
+import { published } from "../lib/content";
+import { publishedEditorial, editorialPaths } from "../lib/editorial";
+
+export async function getStaticPaths() {
+  const editorial = await publishedEditorial();
+  return [
+    ...catalogKeys.map((category) => ({
+      params: { category },
+      props: { category },
+    })),
+    ...(editorial.some(({ data }) => data.type === "case-study")
+      ? [
+          {
+            params: { category: "realisations" },
+            props: { category: "realisations" },
+          },
+        ]
+      : []),
+    ...(editorial.some(({ data }) => data.type !== "case-study")
+      ? [
+          {
+            params: { category: "ressources" },
+            props: { category: "ressources" },
+          },
+        ]
+      : []),
+  ];
+}
+const { category } = Astro.props as {
+  category: Catalog | "realisations" | "ressources";
+};
+const isCatalog = category !== "realisations" && category !== "ressources";
+const page = isCatalog
+  ? catalog[category]
+  : category === "realisations"
+    ? {
+        name: "Réalisations",
+        title: "Réalisations",
+        description:
+          "Études de cas validées sur les projets d’ingénierie logicielle menés par Falcon3X.",
+      }
+    : {
+        name: "Ressources",
+        title: "Ressources",
+        description:
+          "Articles, guides et analyses Falcon3X sur l’ingénierie logicielle et la digitalisation d’entreprise.",
+      };
+const crumbs = [{ title: page.name, href: `/${category}/` }];
+const sectorSolutions =
+  category === "solutions" ? await published("solutions") : [];
+const catalogItems =
+  isCatalog && category !== "solutions" ? await published(category) : [];
+const editorialItems = isCatalog
+  ? []
+  : (await publishedEditorial()).filter(
+      ({ data }) =>
+        (data.type === "case-study") === (category === "realisations"),
+    );
+const seoTitle =
+  category === "services"
+    ? "Services de développement logiciel"
+    : page.title.replace(/\.$/, "");
+---
+
+<Base title={seoTitle} description={page.description} {crumbs}>
+  <PageIntro title={page.title} intro={page.description} {crumbs} />
+  <section class:list={["section", category === "solutions" && "solutions"]}>
+    <div class="frame">
+      <Heading
+        title={category === "solutions"
+          ? "Les solutions Falcon3X"
+          : isCatalog
+            ? `Nos ${page.name.toLowerCase()}`
+            : `Les ${page.name.toLowerCase()} Falcon3X`}
+      />
+      {
+        category === "solutions" ? (
+          <div class="solution-grid">
+            {sectorSolutions.map(({ id, data }) => (
+              <SolutionCard {...data} href={entryPath("solutions", id)} />
+            ))}
+          </div>
+        ) : (
+          <div class="catalog-grid">
+            {isCatalog
+              ? catalogItems.map(({ id, data }, i) => (
+                  <CatalogCard
+                    title={data.title}
+                    short={data.short}
+                    href={entryPath(category, id)}
+                    mark={category === "expertises" ? i : undefined}
+                  />
+                ))
+              : editorialItems.map(({ id, data }) => (
+                  <CatalogCard
+                    title={data.title}
+                    short={data.description}
+                    href={
+                      category === "realisations"
+                        ? `/realisations/${id}/`
+                        : `/ressources/${editorialPaths[data.type]}/${id}/`
+                    }
+                  />
+                ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+  <Cta />
+</Base>

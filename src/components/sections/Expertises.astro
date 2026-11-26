@@ -1,0 +1,28 @@
+---
+import { published } from "../../lib/content";
+import { entryPath } from "../../lib/site";
+import Heading from "../ui/Heading.astro";
+import CatalogCard from "../ui/CatalogCard.astro";
+const items = await published("expertises");
+---
+
+<section class="section expertise" id="expertises" data-reveal-group>
+  <div class="frame">
+    <Heading
+      title="Quatre dimensions. Une architecture."
+      intro="Du comité de direction au terrain, nous outillons chaque niveau de votre organisation autour de processus et de données partagés."
+    />
+    <div class="expertise-grid">
+      {
+        items.map(({ id, data }, mark) => (
+          <CatalogCard
+            title={data.title}
+            short={data.short}
+            href={entryPath("expertises", id)}
+            {mark}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

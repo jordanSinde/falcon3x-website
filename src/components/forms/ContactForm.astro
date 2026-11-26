@@ -1,0 +1,118 @@
+---
+import Field from "./Field.astro";
+import { needs } from "../../lib/validation/contact-fields";
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
+---
+
+<form
+  class="contact-form"
+  data-contact-form
+  data-sitekey={sitekey || ""}
+  method="post"
+  action="/api/contact"
+>
+  <p class="form-required">
+    Tous les champs sont obligatoires, sauf indication contraire.
+  </p>
+  <div class="form-grid">
+    <Field
+      id="contact-name"
+      name="name"
+      minlength={2}
+      label="Nom complet"
+      autocomplete="name"
+      required
+      maxlength={120}
+    />
+    <Field
+      id="contact-email"
+      name="email"
+      label="Email professionnel"
+      type="email"
+      autocomplete="email"
+      required
+      maxlength={254}
+    />
+    <Field
+      id="contact-company"
+      name="company"
+      label="Entreprise"
+      autocomplete="organization"
+      maxlength={150}
+    />
+    <Field
+      id="contact-phone"
+      name="phone"
+      label="Téléphone international"
+      type="tel"
+      autocomplete="tel"
+      maxlength={35}
+      placeholder="+237"
+    />
+  </div>
+  <div class="field">
+    <label for="contact-need">Besoin principal</label>
+    <select id="contact-need" name="need" required>
+      <option value="">Sélectionnez votre besoin</option>
+      {
+        Object.entries(needs).map(([value, label]) => (
+          <option value={value}>{label}</option>
+        ))
+      }
+    </select>
+  </div>
+  <div class="field">
+    <label for="contact-message">Message</label>
+    <textarea
+      id="contact-message"
+      name="message"
+      rows="4"
+      required
+      minlength="10"
+      maxlength="4000"
+      placeholder="Votre projet, vos outils actuels et les équipes concernées…"
+    ></textarea>
+  </div>
+  <div hidden inert>
+    <label for="contact-website">Laisser ce champ vide</label><input
+      id="contact-website"
+      name="website"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
+  <div
+    class="turnstile-slot"
+    data-turnstile
+    aria-label="Vérification de sécurité"
+  >
+  </div>
+  <p class="privacy-note">
+    Nous utilisons les informations saisies pour traiter votre demande.
+    Consultez notre <a href="/politique-confidentialite/"
+      >politique de confidentialité</a
+    >.
+  </p>
+  <p class="form-status" data-status role="status" aria-live="polite">
+    {
+      !sitekey &&
+        "Le formulaire sera disponible après configuration du service de vérification."
+    }
+  </p>
+  <button class="button button--primary" type="submit" disabled
+    >Envoyer ma demande</button
+  >
+  <noscript
+    ><p>
+      Activez JavaScript pour effectuer la vérification de sécurité et envoyer
+      votre demande.
+    </p></noscript
+  >
+</form>
+<script>
+  import { setupContact } from "../../lib/contact-client";
+  for (const form of document.querySelectorAll<HTMLFormElement>(
+    "[data-contact-form]",
+  ))
+    setupContact(form);
+</script>

@@ -1,0 +1,25 @@
+---
+import SolutionImage from "./SolutionImage.astro";
+const { title, short, sector, image, alt, href } = Astro.props as {
+  title: string;
+  short: string;
+  sector: string;
+  image: string;
+  alt: string;
+  href: string;
+};
+---
+
+<article class="solution-card" data-reveal>
+  <a href={href} class="solution-card-link">
+    <div class="solution-media"><SolutionImage {image} {alt} /></div>
+    <div class="solution-caption">
+      <h3>{title}</h3>
+      <p class="solution-sector">{sector}</p>
+      <p>{short}</p>
+      <span class="text-link"
+        >Découvrir la solution <span class="sr-only">{title}</span></span
+      >
+    </div>
+  </a>
+</article>

@@ -1,0 +1,32 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+const {
+  image,
+  alt,
+  priority = false,
+  sizes = "(min-width: 64rem) 42vw, (min-width: 45rem) 48vw, 94vw",
+} = Astro.props as {
+  image: string;
+  alt: string;
+  priority?: boolean;
+  sizes?: string;
+};
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/images/*.webp",
+  { eager: true },
+);
+const asset = images[`../../assets/images/${image}.webp`]?.default;
+if (!asset) throw new Error(`Illustration de solution introuvable : ${image}`);
+---
+
+<Picture
+  src={asset}
+  alt={alt}
+  formats={["avif"]}
+  fallbackFormat="webp"
+  widths={[360, 520, 764]}
+  {sizes}
+  loading={priority ? "eager" : "lazy"}
+  fetchpriority={priority ? "high" : undefined}
+/>

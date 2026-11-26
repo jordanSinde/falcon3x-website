@@ -1,0 +1,45 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PageIntro from "../../../components/ui/PageIntro.astro";
+import Cta from "../../../components/ui/Cta.astro";
+import { publishedEditorial, editorialPaths } from "../../../lib/editorial";
+
+export async function getStaticPaths() {
+  return (await publishedEditorial())
+    .filter(({ data }) => data.type !== "case-study")
+    .map(({ id, data }) => ({
+      params: { type: editorialPaths[data.type], slug: id },
+      props: { data },
+    }));
+}
+const { data } = Astro.props;
+const crumbs = [
+  { title: "Ressources", href: "/ressources/" },
+  { title: data.title, href: Astro.url.pathname },
+];
+const schema = {
+  "@type": "Article",
+  headline: data.title,
+  description: data.description,
+  datePublished: data.date.toISOString(),
+  inLanguage: "fr",
+};
+---
+
+<Base title={data.title} description={data.description} {crumbs} {schema}>
+  <PageIntro title={data.title} intro={data.description} {crumbs} />
+  <article class="frame section legal-copy">
+    <p>
+      <time datetime={data.date.toISOString()}
+        >{
+          new Intl.DateTimeFormat("fr", {
+            dateStyle: "long",
+            timeZone: "UTC",
+          }).format(data.date)
+        }</time
+      >
+    </p>
+    {data.body.map((paragraph) => <p>{paragraph}</p>)}
+  </article>
+  <Cta />
+</Base>

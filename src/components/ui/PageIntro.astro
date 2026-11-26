@@ -1,0 +1,32 @@
+---
+import Breadcrumbs from "./Breadcrumbs.astro";
+import Button from "./Button.astro";
+const { title, intro, crumbs, cta, demo } = Astro.props as {
+  title: string;
+  intro: string;
+  crumbs: { title: string; href: string }[];
+  cta?: string;
+  demo?: boolean;
+};
+---
+
+<section class="page-intro dark">
+  <div class="frame">
+    <Breadcrumbs items={crumbs} />
+    <div class="page-intro-grid">
+      <h1>{title}</h1>
+      <div>
+        <p>{intro}</p>{
+          cta && (
+            <Button
+              href={cta}
+              event={demo ? "request_demo_click" : "cta_click"}
+            >
+              {demo ? "Demander une présentation" : "Démarrer un projet"}
+            </Button>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
