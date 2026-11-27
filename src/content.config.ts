@@ -44,6 +44,7 @@ export const collections = {
       image: z.string(),
       alt: z.string(),
       need: z.string(),
+      productUrl: z.url({ protocol: /^https$/ }).optional(),
     }),
   }),
   secteurs: defineCollection({

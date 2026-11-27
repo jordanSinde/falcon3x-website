@@ -36,6 +36,7 @@
     "sector": "Commerce & distribution",
     "image": "retail",
     "need": "retail",
+    "productUrl": "https://retail.fal-con3x.com/",
     "alt": "Allée et rayonnages d’un entrepôt de distribution",
     "related": ["/secteurs/commerce-distribution/"]
   },
@@ -76,6 +77,7 @@
     "sector": "Hôtellerie & restauration",
     "image": "horeca",
     "need": "horeca",
+    "productUrl": "https://horeca.fal-con3x.com/",
     "alt": "Salle de restaurant, éclairée par des suspensions",
     "related": ["/secteurs/hotellerie-restauration/"]
   },

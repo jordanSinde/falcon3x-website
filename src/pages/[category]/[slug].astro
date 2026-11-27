@@ -5,6 +5,7 @@ import PageIntro from "../../components/ui/PageIntro.astro";
 import SolutionImage from "../../components/ui/SolutionImage.astro";
 import Faq from "../../components/ui/Faq.astro";
 import Cta from "../../components/ui/Cta.astro";
+import Button from "../../components/ui/Button.astro";
 import { catalog, catalogKeys, entryPath, type Catalog } from "../../lib/site";
 import { published, relatedLinks } from "../../lib/content";
 import { method, publishedEditorial } from "../../lib/editorial";
@@ -96,7 +97,15 @@ const schema = solution
     {crumbs}
     cta={contactUrl}
     demo={Boolean(solution)}
-  />
+  >
+    {
+      solution?.productUrl && (
+        <Button href={solution.productUrl} variant="outline">
+          Accéder à {solution.title}
+        </Button>
+      )
+    }
+  </PageIntro>
   {
     solution && (
       <figure class="frame product-figure">

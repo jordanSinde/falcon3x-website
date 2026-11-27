@@ -16,16 +16,20 @@ const { title, intro, crumbs, cta, demo } = Astro.props as {
     <div class="page-intro-grid">
       <h1>{title}</h1>
       <div>
-        <p>{intro}</p>{
-          cta && (
-            <Button
-              href={cta}
-              event={demo ? "request_demo_click" : "cta_click"}
-            >
-              {demo ? "Demander une présentation" : "Démarrer un projet"}
-            </Button>
-          )
-        }
+        <p>{intro}</p>
+        <div class="button-row">
+          {
+            cta && (
+              <Button
+                href={cta}
+                event={demo ? "request_demo_click" : "cta_click"}
+              >
+                {demo ? "Demander une présentation" : "Démarrer un projet"}
+              </Button>
+            )
+          }
+          <slot />
+        </div>
       </div>
     </div>
   </div>

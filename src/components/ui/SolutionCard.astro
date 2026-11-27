@@ -1,12 +1,13 @@
 ---
 import SolutionImage from "./SolutionImage.astro";
-const { title, short, sector, image, alt, href } = Astro.props as {
+const { title, short, sector, image, alt, href, productUrl } = Astro.props as {
   title: string;
   short: string;
   sector: string;
   image: string;
   alt: string;
   href: string;
+  productUrl?: string;
 };
 ---
 
@@ -22,4 +23,19 @@ const { title, short, sector, image, alt, href } = Astro.props as {
       >
     </div>
   </a>
+  {
+    productUrl && (
+      <a href={productUrl} class="text-link product-link">
+        Accéder à {title}
+      </a>
+    )
+  }
 </article>
+
+<style>
+  .product-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.925rem;
+  }
+</style>
